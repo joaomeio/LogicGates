@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logic Gate Simulator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: #a0c4ff;
+      letter-spacing: 1px;
+    }
+
+    p.subtitle {
+      color: #888;
+      margin-bottom: 30px;
+      font-size: 0.9rem;
+    }
+
+    .gate-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .gate-btn {
+      padding: 8px 18px;
+      border: 2px solid #334;
+      border-radius: 20px;
+      background: #16213e;
+      color: #aaa;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .gate-btn:hover { border-color: #a0c4ff; color: #a0c4ff; }
+
+    .gate-btn.active {
+      background: #a0c4ff;
+      border-color: #a0c4ff;
+      color: #1a1a2e;
+    }
+
+    .simulator {
+      background: #16213e;
+      border: 1px solid #334;
+      border-radius: 16px;
+      padding: 36px 40px;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .gate-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #a0c4ff;
+      letter-spacing: 2px;
+    }
+
+    .circuit {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-label {
+      font-size: 0.85rem;
+      color: #888;
+      width: 18px;
+      text-align: right;
+    }
+
+    .toggle {
+      width: 54px;
+      height: 28px;
+      background: #2a2a4a;
+      border: 2px solid #445;
+      border-radius: 14px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .toggle.on {
+      background: #2a5a2a;
+      border-color: #4caf50;
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: #556;
+      border-radius: 50%;
+      transition: left 0.2s, background 0.2s;
+    }
+
+    .toggle.on::after {
+      left: 27px;
+      background: #4caf50;
+    }
+
+    .input-value {
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: 14px;
+      color: #888;
+    }
+
+    .input-value.on { color: #4caf50; }
+
+    .wire {
+      flex: 1;
+      height: 2px;
+      background: #334;
+      max-width: 30px;
+      position: relative;
+    }
+
+    .wire.active { background: #4caf50; }
+
+    .gate-symbol {
+      width: 90px;
+      height: 90px;
+    }
+
+    .gate-symbol svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .output-wire {
+      width: 30px;
+      height: 2px;
+      background: #334;
+    }
+
+    .output-wire.active { background: #4caf50; }
+
+    .output-led {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1a1a2e;
+      border: 3px solid #334;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #556;
+      transition: all 0.2s;
+    }
+
+    .output-led.on {
+      background: #4caf50;
+      border-color: #81d481;
+      color: #fff;
+      box-shadow: 0 0 16px #4caf5088;
+    }
+
+    .truth-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .truth-table th {
+      background: #0f3460;
+      color: #a0c4ff;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .truth-table td {
+      padding: 7px 16px;
+      text-align: center;
+      border-top: 1px solid #223;
+      color: #aaa;
+    }
+
+    .truth-table tr.current-row td {
+      background: #0d2a1a;
+      color: #4caf50;
+      font-weight: 700;
+    }
+
+    .truth-table td.out-1 { color: #4caf50; font-weight: 700; }
+    .truth-table td.out-0 { color: #e05555; }
+
+    .description {
+      font-size: 0.82rem;
+      color: #667;
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Logic Gate Simulator</h1>
+<p class="subtitle">Click the toggles to change inputs and see the output</p>
+
+<div class="gate-selector" id="gateSelector"></div>
+
+<div class="simulator">
+  <div class="gate-label" id="gateLabel">AND</div>
+
+  <div class="circuit">
+    <div class="inputs" id="inputsContainer"></div>
+    <div class="wire" id="wireA"></div>
+    <div class="gate-symbol" id="gateSymbol"></div>
+    <div class="output-wire" id="outputWire"></div>
+    <div class="output-led" id="outputLed">0</div>
+  </div>
+
+  <table class="truth-table" id="truthTable"></table>
+
+  <div class="description" id="gateDescription"></div>
+</div>
+
+<script>
+  const gates = {
+    AND:  { inputs: 2, fn: (a, b) => a & b, desc: 'Output is 1 only when ALL inputs are 1.' },
+    OR:   { inputs: 2, fn: (a, b) => a | b, desc: 'Output is 1 when AT LEAST ONE input is 1.' },
+    NOT:  { inputs: 1, fn: (a)    => a ^ 1,  desc: 'Output is the INVERSE of the input.' },
+    NAND: { inputs: 2, fn: (a, b) => (a & b) ^ 1, desc: 'Output is 0 only when ALL inputs are 1. (NOT AND)' },
+    NOR:  { inputs: 2, fn: (a, b) => (a | b) ^ 1, desc: 'Output is 1 only when ALL inputs are 0. (NOT OR)' },
+    XOR:  { inputs: 2, fn: (a, b) => a ^ b,        desc: 'Output is 1 when inputs are DIFFERENT.' },
+    XNOR: { inputs: 2, fn: (a, b) => (a ^ b) ^ 1,  desc: 'Output is 1 when inputs are the SAME. (NOT XOR)' },
+  };
+
+  let currentGate = 'AND';
+  let inputs = [0, 0];
+
+  function compute() {
+    const g = gates[currentGate];
+    return g.inputs === 1 ? g.fn(inputs[0]) : g.fn(inputs[0], inputs[1]);
+  }
+
+  function buildGateSelector() {
+    const container = document.getElementById('gateSelector');
+    container.innerHTML = '';
+    Object.keys(gates).forEach(name => {
+      const btn = document.createElement('button');
+      btn.className = 'gate-btn' + (name === currentGate ? ' active' : '');
+      btn.textContent = name;
+      btn.onclick = () => { currentGate = name; inputs = [0, 0]; render(); };
+      container.appendChild(btn);
+    });
+  }
+
+  function buildInputs() {
+    const container = document.getElementById('inputsContainer');
+    container.innerHTML = '';
+    const g = gates[currentGate];
+    const labels = ['A', 'B'];
+    for (let i = 0; i < g.inputs; i++) {
+      const row = document.createElement('div');
+      row.className = 'input-row';
+
+      const lbl = document.createElement('span');
+      lbl.className = 'input-label';
+      lbl.textContent = labels[i];
+
+      const tog = document.createElement('div');
+      tog.className = 'toggle' + (inputs[i] ? ' on' : '');
+      tog.onclick = () => { inputs[i] ^= 1; render(); };
+
+      const val = document.createElement('span');
+      val.className = 'input-value' + (inputs[i] ? ' on' : '');
+      val.textContent = inputs[i];
+
+      row.appendChild(lbl);
+      row.appendChild(tog);
+      row.appendChild(val);
+      container.appendChild(row);
+    }
+  }
+
+  function buildTruthTable() {
+    const table = document.getElementById('truthTable');
+    const g = gates[currentGate];
+    const out = compute();
+
+    let html = '<tr>';
+    if (g.inputs === 2) html += '<th>A</th><th>B</th>';
+    else html += '<th>A</th>';
+    html += '<th>Output</th></tr>';
+
+    if (g.inputs === 2) {
+      [[0,0],[0,1],[1,0],[1,1]].forEach(([a, b]) => {
+        const o = g.fn(a, b);
+        const isCurrent = a === inputs[0] && b === inputs[1];
+        html += `<tr class="${isCurrent ? 'current-row' : ''}">
+          <td>${a}</td><td>${b}</td>
+          <td class="out-${o}">${o}</td>
+        </tr>`;
+      });
+    } else {
+      [[0],[1]].forEach(([a]) => {
+        const o = g.fn(a);
+        const isCurrent = a === inputs[0];
+        html += `<tr class="${isCurrent ? 'current-row' : ''}">
+          <td>${a}</td>
+          <td class="out-${o}">${o}</td>
+        </tr>`;
+      });
+    }
+
+    table.innerHTML = html;
+  }
+
+  function updateWires() {
+    const out = compute();
+    const allHigh = inputs.slice(0, gates[currentGate].inputs).every(v => v === 1);
+
+    document.getElementById('wireA').className = 'wire' + (inputs[0] ? ' active' : '');
+
+    const led = document.getElementById('outputLed');
+    led.className = 'output-led' + (out ? ' on' : '');
+    led.textContent = out;
+
+    document.getElementById('outputWire').className = 'output-wire' + (out ? ' active' : '');
+  }
+
+  function buildGateSymbol() {
+    const container = document.getElementById('gateSymbol');
+    const svgs = {
+      AND:  `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 10 H55 Q85 10 85 40 Q85 70 55 70 H20 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <line x1="0" y1="25" x2="20" y2="25" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="20" y2="55" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="85" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
+        <text x="50" y="44" text-anchor="middle" fill="#a0c4ff" font-size="11" font-family="monospace">AND</text>
+      </svg>`,
+      OR:   `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 10 Q35 10 55 40 Q35 70 20 70 Q35 40 20 10 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <path d="M20 10 Q65 10 85 40 Q65 70 20 70" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <line x1="0" y1="25" x2="28" y2="25" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="28" y2="55" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="85" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
+        <text x="52" y="44" text-anchor="middle" fill="#a0c4ff" font-size="11" font-family="monospace">OR</text>
+      </svg>`,
+      NOT:  `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="15,10 75,40 15,70" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <circle cx="81" cy="40" r="6" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <line x1="0" y1="40" x2="15" y2="40" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="87" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
+        <text x="38" y="44" text-anchor="middle" fill="#a0c4ff" font-size="11" font-family="monospace">NOT</text>
+      </svg>`,
+      NAND: `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 10 H52 Q79 10 79 40 Q79 70 52 70 H20 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <circle cx="85" cy="40" r="6" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <line x1="0" y1="25" x2="20" y2="25" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="20" y2="55" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="91" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
+        <text x="46" y="44" text-anchor="middle" fill="#a0c4ff" font-size="10" font-family="monospace">NAND</text>
+      </svg>`,
+      NOR:  `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 10 Q35 10 52 40 Q35 70 20 70 Q35 40 20 10 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <path d="M20 10 Q62 10 79 40 Q62 70 20 70" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <circle cx="85" cy="40" r="6" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <line x1="0" y1="25" x2="28" y2="25" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="28" y2="55" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="91" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
+        <text x="48" y="44" text-anchor="middle" fill="#a0c4ff" font-size="10" font-family="monospace">NOR</text>
+      </svg>`,
+      XOR:  `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M25 10 Q40 10 58 40 Q40 70 25 70 Q40 40 25 10 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <path d="M25 10 Q70 10 87 40 Q70 70 25 70" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <path d="M15 10 Q28 40 15 70" stroke="#a0c4ff" stroke-width="3" fill="none"/>
+        <line x1="0" y1="25" x2="22" y2="25" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="22" y2="55" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="87" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
+        <text x="55" y="44" text-anchor="middle" fill="#a0c4ff" font-size="10" font-family="monospace">XOR</text>
+      </svg>`,
+      XNOR: `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 10 Q37 10 54 40 Q37 70 22 70 Q37 40 22 10 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <path d="M22 10 Q65 10 78 40 Q65 70 22 70" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <path d="M12 10 Q25 40 12 70" stroke="#a0c4ff" stroke-width="3" fill="none"/>
+        <circle cx="84" cy="40" r="6" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
+        <line x1="0" y1="25" x2="20" y2="25" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="20" y2="55" stroke="#a0c4ff" stroke-width="2"/>
+        <line x1="90" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
+        <text x="48" y="44" text-anchor="middle" fill="#a0c4ff" font-size="9" font-family="monospace">XNOR</text>
+      </svg>`,
+    };
+    container.innerHTML = svgs[currentGate] || svgs['AND'];
+  }
+
+  function render() {
+    buildGateSelector();
+    buildInputs();
+    buildGateSymbol();
+    buildTruthTable();
+    updateWires();
+    document.getElementById('gateLabel').textContent = currentGate;
+    document.getElementById('gateDescription').textContent = gates[currentGate].desc;
+  }
+
+  render();
+</script>
+</body>
+</html>

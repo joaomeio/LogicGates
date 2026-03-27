@@ -9,8 +9,8 @@
 
     body {
       font-family: 'Segoe UI', sans-serif;
-      background: #1a1a2e;
-      color: #e0e0e0;
+      background: #000;
+      color: #fff;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -21,12 +21,12 @@
     h1 {
       font-size: 1.8rem;
       margin-bottom: 8px;
-      color: #a0c4ff;
+      color: #fff;
       letter-spacing: 1px;
     }
 
     p.subtitle {
-      color: #888;
+      color: #555;
       margin-bottom: 30px;
       font-size: 0.9rem;
     }
@@ -40,30 +40,26 @@
     }
 
     .gate-btn {
-      padding: 8px 18px;
-      border: 2px solid #334;
+      padding: 6px 16px;
+      border: 1px solid #333;
       border-radius: 20px;
-      background: #16213e;
-      color: #aaa;
+      background: transparent;
+      color: #555;
       cursor: pointer;
       font-size: 0.85rem;
       font-weight: 600;
       transition: all 0.2s;
     }
 
-    .gate-btn:hover { border-color: #a0c4ff; color: #a0c4ff; }
+    .gate-btn:hover { border-color: #fff; color: #fff; }
 
     .gate-btn.active {
-      background: #a0c4ff;
-      border-color: #a0c4ff;
-      color: #1a1a2e;
+      background: transparent;
+      border-color: #fff;
+      color: #fff;
     }
 
     .simulator {
-      background: #16213e;
-      border: 1px solid #334;
-      border-radius: 16px;
-      padding: 36px 40px;
       width: 100%;
       max-width: 480px;
       display: flex;
@@ -75,7 +71,7 @@
     .gate-label {
       font-size: 1.1rem;
       font-weight: 700;
-      color: #a0c4ff;
+      color: #fff;
       letter-spacing: 2px;
     }
 
@@ -101,7 +97,7 @@
 
     .input-label {
       font-size: 0.85rem;
-      color: #888;
+      color: #444;
       width: 18px;
       text-align: right;
     }
@@ -109,54 +105,53 @@
     .toggle {
       width: 54px;
       height: 28px;
-      background: #2a2a4a;
-      border: 2px solid #445;
+      background: transparent;
+      border: 1px solid #444;
       border-radius: 14px;
       cursor: pointer;
       position: relative;
-      transition: background 0.2s, border-color 0.2s;
+      transition: border-color 0.2s;
     }
 
     .toggle.on {
-      background: #2a5a2a;
-      border-color: #4caf50;
+      border-color: #fff;
     }
 
     .toggle::after {
       content: '';
       position: absolute;
-      top: 3px;
-      left: 3px;
+      top: 4px;
+      left: 4px;
       width: 18px;
       height: 18px;
-      background: #556;
+      background: #444;
       border-radius: 50%;
       transition: left 0.2s, background 0.2s;
     }
 
     .toggle.on::after {
-      left: 27px;
-      background: #4caf50;
+      left: 28px;
+      background: #fff;
     }
 
     .input-value {
       font-size: 0.85rem;
       font-weight: 700;
       width: 14px;
-      color: #888;
+      color: #444;
     }
 
-    .input-value.on { color: #4caf50; }
+    .input-value.on { color: #fff; }
 
     .wire {
       flex: 1;
-      height: 2px;
-      background: #334;
+      height: 1px;
+      background: #333;
       max-width: 30px;
       position: relative;
     }
 
-    .wire.active { background: #4caf50; }
+    .wire.active { background: #fff; }
 
     .gate-symbol {
       width: 90px;
@@ -170,32 +165,32 @@
 
     .output-wire {
       width: 30px;
-      height: 2px;
-      background: #334;
+      height: 1px;
+      background: #333;
     }
 
-    .output-wire.active { background: #4caf50; }
+    .output-wire.active { background: #fff; }
 
     .output-led {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: #1a1a2e;
-      border: 3px solid #334;
+      background: transparent;
+      border: 1px solid #333;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 0.7rem;
       font-weight: 700;
-      color: #556;
+      color: #444;
       transition: all 0.2s;
     }
 
     .output-led.on {
-      background: #4caf50;
-      border-color: #81d481;
-      color: #fff;
-      box-shadow: 0 0 16px #4caf5088;
+      background: #fff;
+      border-color: #fff;
+      color: #000;
+      box-shadow: 0 0 14px #ffffff66;
     }
 
     .truth-table {
@@ -205,34 +200,40 @@
     }
 
     .truth-table th {
-      background: #0f3460;
-      color: #a0c4ff;
+      background: transparent;
+      color: #555;
       padding: 8px 16px;
       text-align: center;
       font-weight: 600;
+      border-bottom: 1px solid #222;
     }
 
     .truth-table td {
       padding: 7px 16px;
       text-align: center;
-      border-top: 1px solid #223;
-      color: #aaa;
+      border-top: 1px solid #1a1a1a;
+      color: #444;
     }
 
     .truth-table tr.current-row td {
-      background: #0d2a1a;
-      color: #4caf50;
+      color: #fff;
       font-weight: 700;
     }
 
-    .truth-table td.out-1 { color: #4caf50; font-weight: 700; }
-    .truth-table td.out-0 { color: #e05555; }
+    .truth-table td.out-1 { color: #fff; font-weight: 700; }
+    .truth-table td.out-0 { color: #333; }
 
     .description {
       font-size: 0.82rem;
-      color: #667;
+      color: #444;
       text-align: center;
       line-height: 1.5;
+    }
+
+    .credit {
+      font-size: 0.75rem;
+      color: #333;
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -257,6 +258,7 @@
   <table class="truth-table" id="truthTable"></table>
 
   <div class="description" id="gateDescription"></div>
+  <div class="credit">created by joao meio</div>
 </div>
 
 <script>
@@ -368,62 +370,62 @@
     const container = document.getElementById('gateSymbol');
     const svgs = {
       AND:  `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 10 H55 Q85 10 85 40 Q85 70 55 70 H20 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <line x1="0" y1="25" x2="20" y2="25" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="0" y1="55" x2="20" y2="55" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="85" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
-        <text x="50" y="44" text-anchor="middle" fill="#a0c4ff" font-size="11" font-family="monospace">AND</text>
+        <path d="M20 10 H55 Q85 10 85 40 Q85 70 55 70 H20 Z" stroke="#fff" stroke-width="3" fill="#000"/>
+        <line x1="0" y1="25" x2="20" y2="25" stroke="#fff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="20" y2="55" stroke="#fff" stroke-width="2"/>
+        <line x1="85" y1="40" x2="100" y2="40" stroke="#fff" stroke-width="2"/>
+        <text x="50" y="44" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace">AND</text>
       </svg>`,
       OR:   `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 10 Q35 10 55 40 Q35 70 20 70 Q35 40 20 10 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <path d="M20 10 Q65 10 85 40 Q65 70 20 70" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <line x1="0" y1="25" x2="28" y2="25" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="0" y1="55" x2="28" y2="55" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="85" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
-        <text x="52" y="44" text-anchor="middle" fill="#a0c4ff" font-size="11" font-family="monospace">OR</text>
+        <path d="M20 10 Q35 10 55 40 Q35 70 20 70 Q35 40 20 10 Z" stroke="#fff" stroke-width="3" fill="#000"/>
+        <path d="M20 10 Q65 10 85 40 Q65 70 20 70" stroke="#fff" stroke-width="3" fill="#000"/>
+        <line x1="0" y1="25" x2="28" y2="25" stroke="#fff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="28" y2="55" stroke="#fff" stroke-width="2"/>
+        <line x1="85" y1="40" x2="100" y2="40" stroke="#fff" stroke-width="2"/>
+        <text x="52" y="44" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace">OR</text>
       </svg>`,
       NOT:  `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="15,10 75,40 15,70" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <circle cx="81" cy="40" r="6" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <line x1="0" y1="40" x2="15" y2="40" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="87" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
-        <text x="38" y="44" text-anchor="middle" fill="#a0c4ff" font-size="11" font-family="monospace">NOT</text>
+        <polygon points="15,10 75,40 15,70" stroke="#fff" stroke-width="3" fill="#000"/>
+        <circle cx="81" cy="40" r="6" stroke="#fff" stroke-width="3" fill="#000"/>
+        <line x1="0" y1="40" x2="15" y2="40" stroke="#fff" stroke-width="2"/>
+        <line x1="87" y1="40" x2="100" y2="40" stroke="#fff" stroke-width="2"/>
+        <text x="38" y="44" text-anchor="middle" fill="#fff" font-size="11" font-family="monospace">NOT</text>
       </svg>`,
       NAND: `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 10 H52 Q79 10 79 40 Q79 70 52 70 H20 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <circle cx="85" cy="40" r="6" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <line x1="0" y1="25" x2="20" y2="25" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="0" y1="55" x2="20" y2="55" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="91" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
-        <text x="46" y="44" text-anchor="middle" fill="#a0c4ff" font-size="10" font-family="monospace">NAND</text>
+        <path d="M20 10 H52 Q79 10 79 40 Q79 70 52 70 H20 Z" stroke="#fff" stroke-width="3" fill="#000"/>
+        <circle cx="85" cy="40" r="6" stroke="#fff" stroke-width="3" fill="#000"/>
+        <line x1="0" y1="25" x2="20" y2="25" stroke="#fff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="20" y2="55" stroke="#fff" stroke-width="2"/>
+        <line x1="91" y1="40" x2="100" y2="40" stroke="#fff" stroke-width="2"/>
+        <text x="46" y="44" text-anchor="middle" fill="#fff" font-size="10" font-family="monospace">NAND</text>
       </svg>`,
       NOR:  `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 10 Q35 10 52 40 Q35 70 20 70 Q35 40 20 10 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <path d="M20 10 Q62 10 79 40 Q62 70 20 70" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <circle cx="85" cy="40" r="6" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <line x1="0" y1="25" x2="28" y2="25" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="0" y1="55" x2="28" y2="55" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="91" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
-        <text x="48" y="44" text-anchor="middle" fill="#a0c4ff" font-size="10" font-family="monospace">NOR</text>
+        <path d="M20 10 Q35 10 52 40 Q35 70 20 70 Q35 40 20 10 Z" stroke="#fff" stroke-width="3" fill="#000"/>
+        <path d="M20 10 Q62 10 79 40 Q62 70 20 70" stroke="#fff" stroke-width="3" fill="#000"/>
+        <circle cx="85" cy="40" r="6" stroke="#fff" stroke-width="3" fill="#000"/>
+        <line x1="0" y1="25" x2="28" y2="25" stroke="#fff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="28" y2="55" stroke="#fff" stroke-width="2"/>
+        <line x1="91" y1="40" x2="100" y2="40" stroke="#fff" stroke-width="2"/>
+        <text x="48" y="44" text-anchor="middle" fill="#fff" font-size="10" font-family="monospace">NOR</text>
       </svg>`,
       XOR:  `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M25 10 Q40 10 58 40 Q40 70 25 70 Q40 40 25 10 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <path d="M25 10 Q70 10 87 40 Q70 70 25 70" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <path d="M15 10 Q28 40 15 70" stroke="#a0c4ff" stroke-width="3" fill="none"/>
-        <line x1="0" y1="25" x2="22" y2="25" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="0" y1="55" x2="22" y2="55" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="87" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
-        <text x="55" y="44" text-anchor="middle" fill="#a0c4ff" font-size="10" font-family="monospace">XOR</text>
+        <path d="M25 10 Q40 10 58 40 Q40 70 25 70 Q40 40 25 10 Z" stroke="#fff" stroke-width="3" fill="#000"/>
+        <path d="M25 10 Q70 10 87 40 Q70 70 25 70" stroke="#fff" stroke-width="3" fill="#000"/>
+        <path d="M15 10 Q28 40 15 70" stroke="#fff" stroke-width="3" fill="none"/>
+        <line x1="0" y1="25" x2="22" y2="25" stroke="#fff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="22" y2="55" stroke="#fff" stroke-width="2"/>
+        <line x1="87" y1="40" x2="100" y2="40" stroke="#fff" stroke-width="2"/>
+        <text x="55" y="44" text-anchor="middle" fill="#fff" font-size="10" font-family="monospace">XOR</text>
       </svg>`,
       XNOR: `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M22 10 Q37 10 54 40 Q37 70 22 70 Q37 40 22 10 Z" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <path d="M22 10 Q65 10 78 40 Q65 70 22 70" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <path d="M12 10 Q25 40 12 70" stroke="#a0c4ff" stroke-width="3" fill="none"/>
-        <circle cx="84" cy="40" r="6" stroke="#a0c4ff" stroke-width="3" fill="#0f3460"/>
-        <line x1="0" y1="25" x2="20" y2="25" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="0" y1="55" x2="20" y2="55" stroke="#a0c4ff" stroke-width="2"/>
-        <line x1="90" y1="40" x2="100" y2="40" stroke="#a0c4ff" stroke-width="2"/>
-        <text x="48" y="44" text-anchor="middle" fill="#a0c4ff" font-size="9" font-family="monospace">XNOR</text>
+        <path d="M22 10 Q37 10 54 40 Q37 70 22 70 Q37 40 22 10 Z" stroke="#fff" stroke-width="3" fill="#000"/>
+        <path d="M22 10 Q65 10 78 40 Q65 70 22 70" stroke="#fff" stroke-width="3" fill="#000"/>
+        <path d="M12 10 Q25 40 12 70" stroke="#fff" stroke-width="3" fill="none"/>
+        <circle cx="84" cy="40" r="6" stroke="#fff" stroke-width="3" fill="#000"/>
+        <line x1="0" y1="25" x2="20" y2="25" stroke="#fff" stroke-width="2"/>
+        <line x1="0" y1="55" x2="20" y2="55" stroke="#fff" stroke-width="2"/>
+        <line x1="90" y1="40" x2="100" y2="40" stroke="#fff" stroke-width="2"/>
+        <text x="48" y="44" text-anchor="middle" fill="#fff" font-size="9" font-family="monospace">XNOR</text>
       </svg>`,
     };
     container.innerHTML = svgs[currentGate] || svgs['AND'];
